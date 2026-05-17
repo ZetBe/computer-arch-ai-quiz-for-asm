@@ -1,0 +1,11 @@
+main.com
+main.obj
+main.exe
+prompt.txt
+response.txt
+quiz_history.jsonl
+quiz_history.txt
+quiz_recent.txt
+*.o
+__pycache__/
+.env

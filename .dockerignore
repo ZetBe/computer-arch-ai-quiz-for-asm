@@ -1,0 +1,12 @@
+.git
+.vscode
+main.exe
+main.obj
+main.com
+prompt.txt
+response.txt
+quiz_history.jsonl
+quiz_history.txt
+quiz_recent.txt
+__pycache__
+*.o
