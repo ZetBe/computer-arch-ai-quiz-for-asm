@@ -1,0 +1,98 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Windows x64: build main.exe",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/build_win64.ps1"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Docker: build Windows x64 main.exe",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/build_docker_win64.ps1"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "NASM: assemble Win64 object only",
+      "type": "shell",
+      "command": "nasm",
+      "args": [
+        "-f",
+        "win64",
+        "${workspaceFolder}/main.asm",
+        "-o",
+        "${workspaceFolder}/main.obj"
+      ],
+      "problemMatcher": {
+        "owner": "nasm",
+        "fileLocation": [
+          "absolute"
+        ],
+        "pattern": {
+          "regexp": "^(.*):(\\d+):\\s+(warning|error):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "severity": 3,
+          "message": 4
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Windows x64: run main.exe",
+      "type": "shell",
+      "command": "${workspaceFolder}/main.exe",
+      "args": [],
+      "dependsOn": [
+        "Docker: build Windows x64 main.exe"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Gemini: generate response.txt",
+      "type": "shell",
+      "command": "${env:LOCALAPPDATA}\\Python\\bin\\python.exe",
+      "args": [
+        "${workspaceFolder}/gemini_bridge.py"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}
